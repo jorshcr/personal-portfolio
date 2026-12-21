@@ -1,0 +1,113 @@
+body.portfolio-page.about-page .about-main {
+  color: var(--ink);
+  font: 400 18px/1.4 var(--font-main);
+}
+
+.about-main :is(h1, h2, h3) {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font: 400 var(--portfolio-heading)/1.2 var(--font-main);
+}
+
+.about-main p { margin: 0; }
+.more-intro p + p { margin-top: 16px; }
+.more-intro a { text-decoration: underline; text-underline-offset: 3px; }
+.more-section { margin-top: 56px; }
+.more-section > p { max-width: 68ch; }
+
+.about-main .more-section-label {
+  margin-bottom: 24px;
+  font-style: italic;
+  text-align: center;
+}
+
+.more-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.more-event {
+  padding: 15px;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(38 66 86 / 18%);
+}
+
+.more-event h3 { font: inherit; text-align: center; }
+.more-event p + p { margin-top: 12px; }
+
+.more-role-timeline {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 22px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-role-timeline li {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  /* The centered 27px heading spans roughly 220px in Newsreader. */
+  grid-template-columns: calc((100% - 220px) / 2 - 45px) minmax(0, 1fr);
+  gap: 45px;
+  align-items: baseline;
+  min-height: 0;
+  padding-block: 3px;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.more-role-timeline li::before {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+  z-index: -1;
+  border-radius: 15px;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .more-role-timeline li:hover::before {
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(38 66 86 / 18%);
+  }
+}
+
+.more-role { display: grid; }
+.more-role-date { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 859px) {
+  body.portfolio-page.about-page {
+    --portfolio-gutter: clamp(20px, 5vw, 48px);
+    --portfolio-panel-width: 100%;
+    min-width: 0;
+  }
+
+  body.portfolio-page.about-page .site-header.wrap,
+  body.portfolio-page.about-page > main {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .more-role-timeline li { grid-template-columns: 1fr; gap: 4px; }
+  .more-events { grid-template-columns: 1fr; gap: 20px; }
+
+
+  body.portfolio-page.about-page .site-header.wrap {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    margin-top: 24px;
+  }
+
+  body.portfolio-page.about-page .site-header nav {
+    width: auto;
+    translate: none;
+  }
+}

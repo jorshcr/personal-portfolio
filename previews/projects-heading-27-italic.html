@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Josh Rodriguez — electrical and computer engineering student at USC.">
+<title>Portfolio | 27 px Italic projects heading</title><link rel="preload" href="assets/fonts/Newsreader-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/home.css?v=projects-text-first">
+<link rel="stylesheet" href="assets/css/design.css">
+<link rel="stylesheet" href="assets/css/timeline-home.css">
+<link rel="stylesheet" href="assets/css/projects.css?v=gallery-panel">
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/timeline-home.js" defer></script>
+<script src="assets/js/gallery.js?v=project-summary-only" defer></script>
+<script src="assets/js/navigation.js" defer></script>
+<link rel="stylesheet" href="assets/css/background.css?v=project-section-title">
+<link rel="stylesheet" href="assets/css/interactions.css">
+<script type="module" src="assets/js/background.js"></script>
+<style>body.portfolio-page.home-page .home-projects .projects-intro-label { font-size: 27px; font-style: italic; }</style>
+</head>
+<body class="portfolio-page home-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header wrap">
+  <a class="wordmark" href="index.html">josh rodriguez</a>
+  <nav aria-label="Main navigation"><a href="index.html" aria-current="page">home</a><a href="more-about-me.html">more</a></nav>
+</header>
+<main id="main">
+<section class="introduction" aria-label="About Josh">
+<div class="portrait"><img src="assets/josh-yosemite.webp" alt="Josh standing in a snowy mountain valley" width="285" height="259"></div>
+<div class="bio"><h1 class="sr-only">Hi, I’m Josh Rodriguez</h1>
+<p>I’m currently studying electrical and computer engineering at USC.</p>
+<p>I’ve interned 3x in aerospace, recently at Northrop Grumman for testing.</p>
+<p>I love to tackle difficult problems. been most involved in FPGA’s and robotics.</p>
+</div></section>
+<section class="projects-main home-projects" aria-label="Projects"><h2 class="projects-intro-label">completed projects</h2>
+
+<article class="portfolio-project featured-project">
+ <div class="project-copy"><h3>FPGA Camera Vision Accelerator</h3>
+ <p class="project-overview">Hardware acceleration of OpenCV's ORB algorithm on Nexys A7-100T running at 1 pixel/clock @ 100 MHz; streaming live from OV7670 camera module to VGA output.</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>Primarily, I pursued this project because I wanted to introduce myself to hardware acceleration and I had an FPGA provided for my EE354 class.</li></ul><h4>contributions</h4><ul><li>I first built out OV7670 Camera capture module with async FIFO for clock-domain crossing (25 MHz, 100 MHz).</li><li>Added BRAM frame-buffering first to separate VGA output and later instantiating more for ORB.</li><li>Then I built Sobel Edge Filtering with 3x3 window built from line buffers. Scaled up previous line buffers and sliding windows to implement pipelined FAST-9 corner detection and then worked on ORB descriptors alongside partner. Ran testbenches and simulations for individual module verification.</li></ul><h4>results / outcomes</h4><ul><li>Live 640x480 VGA output at 100 MHz with raw grayscale, sobel edge filtering, and FAST keypoints (See videos!)  Design supports up to 384 ORB keypoints per frame. I got a lot of exposure into CV theory and learned more about pipelining in hardware. My goal is to later integrate ORB outputs with CPU in a more full robotics system and try inference on FPGA!</li></ul></div></details><div class="project-links" aria-label="Project links"><span>Links:</span> <a href="https://github.com/brentl06/FAST_accelerator" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="FPGA Camera Vision Accelerator image to be added"></div>
+</article>
+<article class="portfolio-project">
+ <div class="project-copy"><h3>Scrambler Humanoid Robot</h3>
+ <p class="project-overview">2nd Place Project at Himalaya Hacks; we explored how a Unitree G1 could better traverse harsh and steep environment (like Mt. Everest) utilizing passive grippers to &quot;scramble&quot;.</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>Steep slopes are still challenging for humanoids. We wanted to explore whether adding hand support could help them travel steeper grades where they support rather than burden human expeditions.</li></ul><h4>contributions</h4><ul><li>In team of 5, responsible for software.</li><li>Found and implemented <a href="https://arxiv.org/html/2607.07830" target="_blank" rel="noopener noreferrer">research</a> for improved slope-specific training of a Unitree G1.</li><li>In 36 hours developed a two-stage PPO pipeline for the 29-DOF Unitree G1, targeting slopes of 30–45 degrees in simulation.</li><li>Also built an ArUco-based vision pipeline that tracks passive compliant-hand deformation to estimate grip quality without any sensors/electronics in contact with extreme terrain.</li></ul><h4>results / outcomes</h4><ul><li>Won 2nd place at Himalaya Hacks judged by robotics &amp; ML engineers as well as professional mountaineers! Got cool exposure to RL and made me want to take classes for it.</li></ul></div></details><div class="project-links" aria-label="Project links"></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="Scrambler Humanoid Robot image to be added"></div>
+</article>
+<article class="portfolio-project">
+ <div class="project-copy"><h3>UNIT Fitness</h3>
+ <p class="project-overview">Sensor system retrofit to gym weight stack machines; does automatic tracking of reps, sets, and effort. Started as EE105 final project, ended up competing in USC's <a href="https://viterbiinnovation.usc.edu/competitions-and-programs/mepc/" target="_blank" rel="noopener noreferrer">MEPC</a> startup incubator (11 selected of 103 startups)</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>I was inspired by research I had seen of how exercise velocity is a great measure of how close you are to muscular failure during a workout set; Wanted to apply this with something as cheap as a class-provided Arduino Nano. Loved idea so I turned it into a startup!</li></ul><h4>contributions</h4><ul><li>I led the technical development (both hardware + full-stack software) as CTO of UNIT Fitness as I wanted to build easy and cheap smart workout tracking for general bodybuilders.</li><li>I developed  algorithms to process IMU acceleration data (in z-direction) into filtered velocity data.</li><li>Took the live streamed velocity data and was able to count reps in real time and even segment the concentric phase of each rep for further analysis.</li><li>Finally re-implemented effort (or RIR) tracking for users.</li><li>Integrated IMU processing with HX711 Loadcell data to store a validated weight lifted for exercises.</li><li>When it was a class project, I took lead of my team for systems integration, sensor processing, front-end, ML training, and the presentation.</li></ul><h4>results / outcomes</h4><ul><li>Won Best Project for class, then spun off into startup with different team. Built working MVP of the entire sensor to app system (as seen in videos). Almost launched in USC Gym! Really happy I got startup/founding experience; got to do customer discovery and such. Ultimately realized I lean more towards being an engineer than founder. No longer working on this :(</li></ul></div></details><div class="project-links" aria-label="Project links"><span>Links:</span> <a href="unit-slide-deck.html" target="_blank" rel="noopener noreferrer">Slide Deck</a></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="UNIT Fitness image to be added"></div>
+</article>
+<article class="portfolio-project">
+ <div class="project-copy"><h3>Glyph: Autonomous Drink Dispensing Robot</h3>
+ <p class="project-overview">An autonomous drink-dispensing system mounted on a Unitree Go2 supporting 3 soda flavors; Combined mobile ordering, navigation, and LED fluid display. A project I lead for Terra Labs Spring 2026 Demo.</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>Robots built to serve people still feel like black boxes, they are difficult to understand and connect with. We wanted to build a robot that serves with transparency, giving a window into what's &quot;happening under the hood&quot; and its purpose. We also chose to build atop an existing Unitree to give our students in the org a beginning exposure to robotics.</li></ul><h4>contributions</h4><ul><li>Led a five-person team through the semester as a PM; responsible for the project's end-to-end development, defining the technical roadmap, coordinating sub teams, and keeping project on schedule.</li><li>On the electrical side, I primarily worked to integrate the pump systems into the final hardware shell to fit in one main sparkling-water tank, three distinct soda flavors, and the four necessary motors to drive them.</li></ul><h4>results / outcomes</h4><ul><li>Glyph was shipped to Terra Labs demo day with the previously described features System could pour six ~5 oz sodas before main-tank refill, and around 8 flavor pours before required individual flavor-tank refill.</li></ul></div></details><div class="project-links" aria-label="Project links"><span>Links:</span> <a href="https://www.figma.com/design/p8zl8N7JGAmeO7NM0hXwB4/Glyph-Deck--Terra-Labs-S26-?node-id=0-1&amp;t=uqhGN88ivh3FzFTO-1" target="_blank" rel="noopener noreferrer">Figma Deck</a>, <a href="https://github.com/USC-Terra-Labs/glyph-spring26/tree/main" target="_blank" rel="noopener noreferrer">GitHub</a></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="Glyph Robotics Demo image to be added"></div>
+</article>
+<article class="portfolio-project" id="rollhoop-pcb">
+ <div class="project-copy"><h3>Formula Electric Roll Hoop PCB</h3>
+
+      <p class="project-overview">My first ever PCB; a 2-layer board for USC's Formula Electric SAE team to better interface the roll-hoop components.</p>
+      <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary>
+      <div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>The team wanted to make the roll-hoop connections more modular, making this specific sub-system easier to debug when also having to deal with other systems like a shut down circuit in series throughout the entire car. The Roll-hoop was required by the FSAE rule book to have bright vehicle status indicator lights (green, amber, and red) as well as auditory indicators.</li></ul>
+      <h4>contributions</h4><ul><li>Took this board from initial problem and preliminary interface requirements to PCB layout (I was first given a slight amount of context and a sheet of inputs/outputs).</li><li>Worked VERY iteratively alongside electrical leads to flush out actual system requirements considering inputs/outputs, size, connectors, etc.</li><li>Designed the schematic and PCB layout in KiCad: has an STM32 which receives data from a CAN transceiver with filtering and protection.</li><li>The board takes 12 V input with protection, has 3.3 V regulation, and MOSFET output stages.</li><li>Utilized two 12-pin DTM connecters to work with rest of vehicle and six 2-pin Molex connectors for LEDs and other roll-hoop specific components.</li></ul>
+      <h4>results / outcomes</h4><ul><li>Created the system diagrams, schematic, and routed PCB design through multiple revisions. Diagrams and renders in the photos! Unfortunately was unable to do bring-up and test.</li></ul></div></details><div class="project-links" aria-label="Project links"></div></div></div>
+ <div class="project-image-placeholder" role="img" aria-label="Formula Electric Roll Hoop PCB image to be added"></div>
+</article>
+<article class="portfolio-project" id="id-0-agentic-hardware-robot">
+ <div class="project-copy"><h3>ID 0: Agentic Hardware Robot</h3>
+ <p class="project-overview">Project at YC Robohacks built atop Innate hardware; we imagined an agentic robot that could autonomously design, print, and swap its end-effector/tool for various tasks.</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>Most robots are limited by the end-effectors they are designed with. A gripper meant for general manipulation will be terrible at turning screws. Furthermore, robots require human assistance in designing, manufacturing, and swapping tools for different use cases.</li></ul><h4>contributions</h4><ul><li>In team of 5 where I was responsible for software.</li><li>Integrated existing Innate robot hardware + ROS stack with universal end-effector system.</li><li>Implemented autonomous behavior for robot to &quot;scan&quot; an object, then begin generating and printing design for application-specific effector on the universal base.</li><li>Utilized April Tags to locate and swap effectors after printing complete.</li><li>This was my first experience with ROS 2, I worked mostly on the April Tag systems and assisted with the CAD generation.</li></ul><h4>results / outcomes</h4><ul><li>Built in 36 hours and presented at YC RoboHacks to founders, investors, and judges. Learned more about ROS 2 and to be fully understand robot systems before modifying/adding features.</li></ul></div></details><div class="project-links" aria-label="Project links"></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="ID 0: agentic hardware robot image to be added"></div>
+</article>
+<article class="portfolio-project">
+ <div class="project-copy"><h3>Star Wars Hand Scanner</h3>
+ <p class="project-overview">My first engineering project; completed in my junior year of high school; A touch-reactive hand scanner built and shipped into the Ronald Reagan Presidential Library's Star Wars Exhibit.</p>
+ <div class="project-expansion-row"><details class="project-expansion"><summary><span class="expand-label">Read more...</span><span class="collapse-label">Show less</span></summary><div class="project-expanded-content"><h4>problem / inspiration</h4><ul><li>Employees of the library had already built a  mock &quot;Millenium Falcon&quot; as the entrance ,capturing visual and auditory senses. They reached out to our Robotics team to build an interactive portion of the experience targeting sense of touch.</li></ul><h4>contributions</h4><ul><li>Worked with 3 others and was the electrical lead for the installation.</li><li>I did the system design, component selection, and electrical testing; system combined capacitive touch sensors, stepper-driven linear actuation, and LEDs under the hood of the shown acrylic plate.</li><li>Controlled system with and Arduino Mega and assisted with the code development.</li></ul><h4>results / outcomes</h4><ul><li>Deployed at said exhibit with daily eight-hour uptimes supporting constant visitor traffic (it was estimated by the library that there were ~1000 visitors weekly).</li></ul></div></details><div class="project-links" aria-label="Project links"></div></div>
+ </div>
+ <div class="project-image-placeholder" role="img" aria-label="Star Wars Hand Scanner image to be added"></div>
+</article>
+</section></main>
+<script src="assets/js/recent-star.js" defer></script>
+<script>
+document.fonts.ready.then(() => {
+  const section = document.querySelector('.home-projects');
+  const heading = document.querySelector('.projects-intro-label');
+  const portrait = document.querySelector('.portrait');
+  const style = getComputedStyle(heading);
+  const context = document.createElement('canvas').getContext('2d');
+  context.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+  const metrics = context.measureText('l');
+  const leading = (parseFloat(style.lineHeight) - metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent) / 2;
+  const inkTop = heading.getBoundingClientRect().top + leading + metrics.fontBoundingBoxAscent - metrics.actualBoundingBoxAscent;
+  const gap = inkTop - portrait.getBoundingClientRect().bottom;
+  section.style.marginTop = (parseFloat(getComputedStyle(section).marginTop) + 70 - gap) + 'px';
+});
+</script>
+</body></html>
