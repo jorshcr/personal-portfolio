@@ -1,0 +1,29 @@
+/* Shared hover treatment for the public portfolio and slide viewer. */
+@media (hover: hover) {
+  body { --control-hover-shadow: 0 8px 24px rgb(9 18 34 / 18%); }
+
+  body :is(a[href], summary):hover,
+  body button:not(:disabled):hover,
+  body select:not(:disabled):hover,
+  body [role="button"]:not([aria-disabled="true"]):hover,
+  body summary:hover > span {
+    color: #091222;
+    text-decoration: none;
+  }
+
+  body a[href]:hover,
+  body summary:not(:has(> span)):hover,
+  body summary:hover > span {
+    text-shadow: var(--control-hover-shadow);
+  }
+
+  body button:not(:disabled):hover,
+  body select:not(:disabled):hover,
+  body [role="button"]:not([aria-disabled="true"], .gallery-track):hover {
+    box-shadow: var(--control-hover-shadow);
+  }
+
+  body .expanded-gallery button:not(:disabled):hover {
+    color: #fff;
+  }
+}
